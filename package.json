@@ -1,0 +1,84 @@
+{
+  "name": "@mathonsunday/dead-code-toolkit",
+  "version": "0.1.0",
+  "description": "Comprehensive dead code detection and cleanup toolkit for TypeScript projects. Detects unused exports, files, dependencies, type errors, and more via Knip, TypeScript, ESLint, and custom analysis.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "dead-code-toolkit": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "templates"
+  ],
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./setup": {
+      "import": "./dist/setup/installer.js",
+      "types": "./dist/setup/installer.d.ts"
+    },
+    "./analyze": {
+      "import": "./dist/analyzer.js",
+      "types": "./dist/analyzer.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "build:watch": "tsc --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "lint": "eslint src",
+    "type-check": "tsc --noEmit",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "dead-code",
+    "dead-code-detection",
+    "unused-exports",
+    "unused-files",
+    "typescript",
+    "linting",
+    "code-quality",
+    "cli",
+    "knip",
+    "eslint"
+  ],
+  "author": "mathonsunday",
+  "license": "MIT",
+  "dependencies": {
+    "@types/node": "^24.10.1",
+    "commander": "^12.1.0",
+    "typescript": "~5.9.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.10.1",
+    "eslint": "^9.39.1",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.46.4",
+    "vitest": "^4.0.17"
+  },
+  "peerDependencies": {
+    "knip": "^5.82.0 || ^6.0.0",
+    "eslint": "^9.0.0 || ^8.50.0"
+  },
+  "peerDependenciesOptional": {
+    "knip": "^5.82.0 || ^6.0.0",
+    "eslint": "^9.0.0 || ^8.50.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mathonsunday/dead-code-toolkit"
+  },
+  "bugs": {
+    "url": "https://github.com/mathonsunday/dead-code-toolkit/issues"
+  },
+  "homepage": "https://github.com/mathonsunday/dead-code-toolkit#readme"
+}
