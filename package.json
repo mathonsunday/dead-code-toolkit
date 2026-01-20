@@ -1,6 +1,6 @@
 {
   "name": "@mathonsunday/dead-code-toolkit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Comprehensive dead code detection and cleanup toolkit for TypeScript projects. Detects unused exports, files, dependencies, type errors, and more via Knip, TypeScript, ESLint, and custom analysis.",
   "type": "module",
   "main": "./dist/index.js",
