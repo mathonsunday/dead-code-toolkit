@@ -14,9 +14,8 @@ Detects unused exports, files, dependencies, type errors, and more via Knip, Typ
 
 🔧 **Automated Setup**
 - One-command project setup: `npx @mathonsunday/dead-code-toolkit setup`
-- Detects project type (React, Node, full-stack)
-- Generates optimal configurations
-- Installs dependencies and Git hooks
+- Detects project type and generates optimal configurations
+- Optional pre-commit hooks via `--hooks` flag
 
 🚀 **LLM-Friendly**
 - Callable as an MCP tool for AI assistance
@@ -88,20 +87,12 @@ console.log(JSON.stringify(report, null, 2));
 
 ### Setup in New Project
 
-**Automatic setup** (not yet implemented):
+**Automatic setup:**
 ```bash
 npx @mathonsunday/dead-code-toolkit setup
 ```
 
-**Manual setup:**
-```bash
-# Install dependencies
-npm install --save-dev knip typescript
-
-# Create knip.json (from template)
-# Create eslint.config.js (with dead code rules)
-# Setup Husky hooks (optional)
-```
+This auto-detects your project type and generates optimal configurations. Use `--hooks` flag to also install pre-commit hooks (optional).
 
 ## Configuration
 
@@ -118,8 +109,15 @@ The toolkit auto-detects your project structure and generates appropriate config
 
 **ESLint rules** - Add to `eslint.config.js`:
 ```javascript
-@typescript-eslint/no-redundant-type-constituents
-@typescript-eslint/no-unused-vars
+export default [
+  {
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'warn',
+      '@typescript-eslint/no-redundant-type-constituents': 'warn',
+      '@typescript-eslint/switch-exhaustiveness-check': 'error',
+    },
+  },
+];
 ```
 
 **package.json scripts:**
@@ -169,8 +167,7 @@ const deadCodeTool = {
 |-------|-----------------|-------|
 | **Knip** | Symbol analysis | Exports, files, dependencies |
 | **TypeScript** | Type compiler | Type errors, unused variables |
-| **ESLint** | Linting rules | Unused variables, redundant types |
-| **Exhaustiveness** | Pattern matching | Unhandled union variants |
+| **ESLint** | Linting rules | Unused variables, redundant types, union exhaustiveness |
 
 ### Finding Categories
 
@@ -208,109 +205,6 @@ npm install --save-dev typescript
 - Check `knip.json` entry points are correct
 - Verify project structure matches config
 
-## API Reference
-
-### `analyzeDeadCode(options)`
-
-Main analysis function.
-
-**Options:**
-- `projectRoot` (string, required) - Path to project
-- `checks` (CheckType[], optional) - Checks to run
-- `fix` (boolean, optional) - Auto-fix issues
-- `verbose` (boolean, optional) - Detailed logging
-
-**Returns:** Promise<AnalysisResult>
-
-### `fixFindings(findings, options)`
-
-Apply fixes to findings.
-
-**Options:**
-- `dryRun` (boolean, optional) - Don't modify files
-- `verbose` (boolean, optional) - Detailed logging
-
-### `createJSONReport(result)`
-
-Convert analysis result to JSON for LLMs.
-
-**Returns:** JSONReport with findings and recommendations
-
-### `createLLMSummary(result)`
-
-Generate concise summary for LLM interpretation.
-
-**Returns:** LLMSummaryReport with actionable items
-
-## Examples
-
-### Example 1: CI/CD Integration
-
-```yaml
-# .github/workflows/dead-code.yml
-name: Dead Code Check
-on: [pull_request]
-
-jobs:
-  dead-code:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
-      - run: npm ci
-      - run: npx dead-code-toolkit analyze --json > report.json
-      - uses: actions/upload-artifact@v3
-        with:
-          name: dead-code-report
-          path: report.json
-```
-
-### Example 2: LLM-Guided Cleanup
-
-```typescript
-// In Claude or ChatGPT context
-const findings = await analyzeDeadCode({
-  projectRoot: '/path/to/project',
-  checks: ['knip', 'typescript'],
-});
-
-const summary = createLLMSummary(findings);
-// LLM sees: summary.actionItems with recommendations
-// LLM can then guide user or apply fixes
-```
-
-### Example 3: Programmatic Filtering
-
-```typescript
-import { analyzeDeadCode } from '@mathonsunday/dead-code-toolkit';
-
-const result = await analyzeDeadCode({
-  projectRoot: process.cwd(),
-});
-
-// Get only auto-fixable issues
-const fixable = result.findings.filter(f => f.fixable);
-
-// Get only errors
-const errors = result.findings.filter(f => f.severity === 'error');
-
-// Group by file
-const byFile = new Map();
-for (const finding of result.findings) {
-  if (!byFile.has(finding.file)) {
-    byFile.set(finding.file, []);
-  }
-  byFile.get(finding.file).push(finding);
-}
-```
-
-## Roadmap
-
-Next priorities for implementation:
-
-- [ ] Implement `setup` command for automated configuration
-- [ ] Add ESLint checker integration
-- [ ] Implement union exhaustiveness checking
 
 ## License
 
