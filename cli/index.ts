@@ -116,7 +116,7 @@ program
   .command('setup')
   .description('Setup dead code detection in a project')
   .option('-p, --path <path>', 'Project root directory', process.cwd())
-  .option('--hooks', 'Install pre-commit hooks', true)
+  .option('--hooks', 'Install pre-commit hooks (optional)')
   .option('--no-install', 'Skip dependency installation')
   .option('-v, --verbose', 'Verbose output')
   .action(async (options) => {
@@ -128,7 +128,7 @@ program
     try {
       const result = await setupProject({
         projectRoot,
-        setupHooks: options.hooks !== false,
+        setupHooks: options.hooks === true,
         installDependencies: options.noInstall !== true,
         verbose: options.verbose,
       });
@@ -218,6 +218,22 @@ program
     });
 
     console.log(`TypeScript check: ${result.summary.totalIssues} issues found`);
+    process.exit(result.status === 'failure' ? 1 : 0);
+  });
+
+program
+  .command('check:eslint')
+  .description('Run only ESLint analysis')
+  .option('-p, --path <path>', 'Project root directory', process.cwd())
+  .option('-v, --verbose', 'Verbose output')
+  .action(async (options) => {
+    const result = await analyzeDeadCode({
+      projectRoot: resolve(options.path),
+      checks: ['eslint'],
+      verbose: options.verbose,
+    });
+
+    console.log(`ESLint check: ${result.summary.totalIssues} issues found`);
     process.exit(result.status === 'failure' ? 1 : 0);
   });
 

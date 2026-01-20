@@ -10,8 +10,7 @@ Detects unused exports, files, dependencies, type errors, and more via Knip, Typ
 - **Knip**: Unused exports, files, dependencies (symbol-level)
 - **TypeScript**: Type errors and unused variables
 - **ESLint**: Linting issues and redundant types
-- **Type Coverage**: Measures properly typed code percentage (future)
-- **Union Exhaustiveness**: Validates discriminated unions (future)
+- **Union Exhaustiveness**: Validates discriminated unions
 
 🔧 **Automated Setup**
 - One-command project setup: `npx @mathonsunday/dead-code-toolkit setup`
@@ -25,11 +24,6 @@ Detects unused exports, files, dependencies, type errors, and more via Knip, Typ
 - Action items and recommendations
 - Perfect for Claude, ChatGPT, and other LLMs
 
-🛡️ **Pre-commit Prevention**
-- Blocks commits with new dead code
-- 4-stage validation (lint → type-check → dead-code → tests)
-- Helpful error messages
-- Easy skip option when needed
 
 📊 **Reporting**
 - Human-readable terminal output
@@ -140,24 +134,6 @@ The toolkit auto-detects your project structure and generates appropriate config
 }
 ```
 
-## Pre-commit Hooks
-
-The toolkit can setup automated checks via Husky:
-
-```bash
-# Install Husky
-npx husky install
-npx husky add .husky/pre-commit "npm run verify"
-```
-
-**4-stage pre-commit validation:**
-1. **lint-staged** - ESLint + Prettier on staged files
-2. **Type Check** - Full TypeScript compilation
-3. **Dead Code** - Knip analysis
-4. **Tests** - Jest/Vitest
-
-If any stage fails, the commit is blocked with helpful guidance.
-
 ## LLM Integration
 
 Use with Claude or other LLMs as an MCP tool:
@@ -194,7 +170,6 @@ const deadCodeTool = {
 | **Knip** | Symbol analysis | Exports, files, dependencies |
 | **TypeScript** | Type compiler | Type errors, unused variables |
 | **ESLint** | Linting rules | Unused variables, redundant types |
-| **Type Coverage** | AST analysis | Code with implicit `any` |
 | **Exhaustiveness** | Pattern matching | Unhandled union variants |
 
 ### Finding Categories
@@ -232,17 +207,6 @@ npm install --save-dev typescript
 - Run with `--verbose` flag for detailed output
 - Check `knip.json` entry points are correct
 - Verify project structure matches config
-
-**"Pre-commit hook is blocking my commit"**
-```bash
-# Skip hooks temporarily
-git commit --no-verify
-
-# Fix and try again
-npm run dead-code:fix
-git add .
-git commit -m "chore: cleanup dead code"
-```
 
 ## API Reference
 
@@ -340,16 +304,13 @@ for (const finding of result.findings) {
 }
 ```
 
-## Contributing
+## Roadmap
 
-Contributions welcome! Areas for improvement:
+Next priorities for implementation:
 
 - [ ] Implement `setup` command for automated configuration
-- [ ] Add ESLint and type-coverage checkers
+- [ ] Add ESLint checker integration
 - [ ] Implement union exhaustiveness checking
-- [ ] Add comprehensive test suite
-- [ ] Improve performance for large projects
-- [ ] Add more fix strategies
 
 ## License
 

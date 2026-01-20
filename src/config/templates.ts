@@ -68,6 +68,7 @@ export default [
           caughtErrorsIgnorePattern: '^_',
         },
       ],
+      '@typescript-eslint/switch-exhaustiveness-check': 'error', // Union exhaustiveness checking
     },
   },
 ];`;

@@ -6,6 +6,7 @@ import { resolve } from 'path';
 import { existsSync } from 'fs';
 import { runKnipCheck } from './checkers/knipChecker.js';
 import { runTypeScriptCheck } from './checkers/typescriptChecker.js';
+import { runESLintCheck } from './checkers/eslintChecker.js';
 import type {
   AnalysisOptions,
   AnalysisResult,
@@ -102,6 +103,8 @@ async function runCheck(
         return await runKnipCheck(projectRoot);
       case 'typescript':
         return await runTypeScriptCheck(projectRoot);
+      case 'eslint':
+        return await runESLintCheck(projectRoot);
       default:
         return {
           type: checkType,

@@ -54,8 +54,8 @@ export async function setupProject(options) {
                 result.dependenciesInstalled.push(...Object.keys(depsToInstall));
             }
         }
-        // Step 4: Setup Git hooks
-        if (options.setupHooks !== false) {
+        // Step 4: Setup Git hooks (optional)
+        if (options.setupHooks === true) {
             const hookResult = setupAllHooks(options.projectRoot);
             if (!hookResult.success) {
                 result.errors?.push(...hookResult.errors);

@@ -25,7 +25,7 @@ export interface AnalysisOptions {
 /**
  * Available check types
  */
-export type CheckType = 'knip' | 'typescript' | 'eslint' | 'type-coverage' | 'exhaustiveness' | 'all';
+export type CheckType = 'knip' | 'typescript' | 'eslint' | 'all';
 
 /**
  * Result of a single analysis check
